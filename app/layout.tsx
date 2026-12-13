@@ -1,19 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { Anton, Caveat_Brush, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["500", "700", "800"],
-  display: "swap",
-});
-const body = IBM_Plex_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+const display = Anton({ subsets: ["latin"], variable: "--font-display", weight: "400", display: "swap" });
+const script = Caveat_Brush({ subsets: ["latin"], variable: "--font-script", weight: "400", display: "swap" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", weight: ["400", "500", "700"], display: "swap" });
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
@@ -36,15 +27,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EDF0F7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D1120" },
-  ],
+  themeColor: "#FBF6EA",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${script.variable} ${body.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

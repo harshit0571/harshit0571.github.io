@@ -17,7 +17,7 @@ export const chunks: Chunk[] = [
     href: "#work",
     terms: ["project", "projects", "work", "portfolio", "built", "build", "made", "case", "studies", "example", "examples", "past", "previous", "done", "clients"],
     answer:
-      "Five shipped projects: the VendHub AI Support Assistant (production RAG + LangGraph agents), Vendhub & VendInsights (multi-supplier commerce that grew from $30K to $1M+ monthly GMV), Hobbes Health (React Native healthcare app), EFG KYC (onboarding on iOS, Android and Web) and the Cygnus crypto-payments SDK on npm.",
+      "15 projects in the Work section. Highlights: VendHub (the operating system for vending operators — $30K → $1M+ monthly GMV), the VendHub AI Assistant (production RAG + LangGraph agents), an agentic policy assistant over 10,000+ pages, Anumaan (his own exam-intelligence product with a Python + LLM pipeline), the Cygnus crypto-payments SDK, and React Native apps Hobbes Health and EFG.",
   },
   {
     id: "skills",
@@ -39,7 +39,7 @@ export const chunks: Chunk[] = [
     id: "rag",
     source: "VendHub AI Support Assistant",
     href: "#work-vendhub-ai",
-    terms: ["rag", "retrieval", "assistant", "chatbot", "bot", "support", "langgraph", "langchain", "vector", "pgvector", "embedding", "search", "citation", "llm", "gpt", "openai", "knowledge", "docs", "hallucination", "grounded"],
+    terms: ["rag", "retrieval", "assistant", "chatbot", "bot", "support", "langgraph", "langchain", "vector", "pgvector", "embedding", "search", "citation", "llm", "gpt", "openai", "claude", "gemini", "knowledge", "docs", "hallucination", "grounded", "production"],
     answer:
       "He built and runs a production RAG support assistant for VendHub: hybrid pgvector + full-text retrieval merged with Reciprocal Rank Fusion, LLM reranking, and a LangGraph graph that cites sources and hands off to a human when confidence is low.",
   },
@@ -49,7 +49,7 @@ export const chunks: Chunk[] = [
     href: "#work-vendhub-ai",
     terms: ["agent", "agents", "agentic", "tool", "tools", "automation", "automate", "workflow", "n8n", "action", "actions", "human", "approval", "loop"],
     answer:
-      "His agents take real actions — order status, credits, add to cart, reorder — but every data-changing step pauses for human confirmation, and queries stay org-scoped behind row-level security. He also ships GPT-4 + n8n workflows that automate business processes.",
+      "His agents take real actions — order status, credits, add to cart, reorder — but every data-changing step pauses for human confirmation, and queries stay org-scoped behind row-level security. He also ships LLM + n8n workflows that automate business processes.",
   },
   {
     id: "evals",
@@ -63,9 +63,9 @@ export const chunks: Chunk[] = [
     id: "gmv",
     source: "Vendhub & VendInsights",
     href: "#work-vendhub",
-    terms: ["gmv", "growth", "scale", "scaled", "revenue", "ecommerce", "commerce", "marketplace", "vendor", "supplier", "platform", "payments", "orders", "result", "results", "impact", "biggest", "achievement"],
+    terms: ["vendhub", "vending", "gmv", "growth", "scale", "scaled", "revenue", "ecommerce", "commerce", "marketplace", "vendor", "supplier", "platform", "payments", "orders", "result", "results", "impact", "biggest", "achievement"],
     answer:
-      "As sole architect and lead engineer he took the Vendhub multi-supplier platform from zero to production and from $30K to over $1M in monthly GMV within a year — onboarding, orders, payments, refunds and the data layer underneath.",
+      "As architect and lead engineer he took VendHub — the operating system for vending operators (vendhubhq.com) — from zero to production and from $30K to over $1M in monthly GMV within a year: supplier marketplace, leads & routing, payments and the data layer underneath.",
   },
   {
     id: "data",
@@ -73,7 +73,7 @@ export const chunks: Chunk[] = [
     href: "#work-vendhub",
     terms: ["data", "database", "postgres", "postgresql", "supabase", "schema", "queue", "queues", "qstash", "analytics", "dashboard", "dashboards", "charts", "realtime", "sync", "mongodb"],
     answer:
-      "He designs the data layer himself: normalized, deduplicated schemas in PostgreSQL/Supabase, QStash batching and retry queues for supplier imports, GPT-4 auto-categorization, and real-time analytics dashboards.",
+      "He designs the data layer himself: normalized, deduplicated schemas in PostgreSQL/Supabase, QStash batching and retry queues for supplier imports, LLM auto-categorization, and real-time analytics dashboards.",
   },
   {
     id: "mobile",
@@ -114,6 +114,46 @@ export const chunks: Chunk[] = [
     terms: ["client", "clients", "communication", "lead", "leadership", "experience", "years", "senior", "work", "hire", "why", "role", "geekyants", "promotion", "promoted", "forward", "deployed", "team", "who"],
     answer:
       "He's an SDE III at GeekyAnts (since May 2024), double-promoted from SDE I in 12 months. He's the primary technical voice in client planning meetings and turns requirements straight into architecture and sprint plans.",
+  },
+  {
+    id: "policy",
+    source: "Agentic Policy Assistant",
+    href: "#work-azdes",
+    terms: ["policy", "azure", "cognitive", "crawl", "crawler", "pages", "government", "document", "documents", "intelligence", "accuracy"],
+    answer:
+      "He built an agentic policy assistant that crawls and indexes 10,000+ web pages with Azure Cognitive Search and vector RAG — 90%+ answer accuracy, fallback to alternate record sets when confidence is low, and an admin portal that cut query resolution time by 25%.",
+  },
+  {
+    id: "anumaan",
+    source: "Anumaan",
+    href: "#work-anumaan",
+    terms: ["anumaan", "exam", "exams", "education", "edtech", "startup", "own", "founder", "pipeline", "python", "corpus", "ssc", "jee", "clat"],
+    answer:
+      "Anumaan is his own product: exam intelligence for SSC CGL, CHSL, JEE Main and CLAT. A Python pipeline ingests, extracts, tags and analyzes 62,000+ previous-year questions; the Next.js + Supabase site enforces paid access in SQL and takes payments via Razorpay.",
+  },
+  {
+    id: "crypto",
+    source: "Cygnus Crypto Payments",
+    href: "#work-cygnus",
+    terms: ["crypto", "cryptocurrency", "blockchain", "web3", "bitcoin", "payment", "payments", "sdk", "npm", "checkout", "wallet", "fintech"],
+    answer:
+      "He built Cygnus, a drop-in crypto checkout SDK published to npm and a CDN for React, plain JS and PHP stores, plus the merchant dashboard and admin panel with wallet monitoring.",
+  },
+  {
+    id: "side",
+    source: "Side projects",
+    href: "#work",
+    terms: ["side", "personal", "hobby", "fun", "companion", "genius", "bracket", "image", "dalle", "scraper", "scrape", "scraping", "puppeteer", "email", "ses", "estimator", "estimation"],
+    answer:
+      "Side projects include Companion AI (chat with AI personalities), Genius AI (multi-modal AI SaaS), Bracket Battle (LLM-curated tournaments), a text-to-image studio, an AI project estimator, ScrapeMaster (Puppeteer scraping API on AWS) and EmailEase (bulk email on AWS SES).",
+  },
+  {
+    id: "awards",
+    source: "Wins & community",
+    href: "#education",
+    terms: ["award", "awards", "achievement", "achievements", "hackathon", "flipkart", "grid", "gdsc", "google", "hacktoberfest", "community", "open", "source", "competition"],
+    answer:
+      "Top 1% at Flipkart Grid 5.0 (10,000+ participants), GDSC Cloud Team Lead who organized the Octahacks hackathon (2,500+ registrations), Hacktoberfest 2022 maintainer, and Google Cloud Facilitator in 2023.",
   },
   {
     id: "edu",
