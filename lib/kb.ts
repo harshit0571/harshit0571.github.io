@@ -12,6 +12,30 @@ export type Chunk = {
 
 export const chunks: Chunk[] = [
   {
+    id: "projects",
+    source: "Selected work",
+    href: "#work",
+    terms: ["project", "projects", "work", "portfolio", "built", "build", "made", "case", "studies", "example", "examples", "past", "previous", "done", "clients"],
+    answer:
+      "Five shipped projects: the VendHub AI Support Assistant (production RAG + LangGraph agents), Vendhub & VendInsights (multi-supplier commerce that grew from $30K to $1M+ monthly GMV), Hobbes Health (React Native healthcare app), EFG KYC (onboarding on iOS, Android and Web) and the Cygnus crypto-payments SDK on npm.",
+  },
+  {
+    id: "skills",
+    source: "Tech stack",
+    href: "#stack",
+    terms: ["skill", "skills", "stack", "tech", "technology", "technologies", "tools", "language", "languages", "framework", "frameworks", "expertise", "expert", "good", "strength", "strengths", "speciality", "specialty"],
+    answer:
+      "Core stack: AI & LLM systems (RAG, LangChain, LangGraph, OpenAI, pgvector), backend in Python (FastAPI, Flask) and Node.js (Express, GraphQL), frontend and mobile in Next.js, React and React Native, and data/cloud on PostgreSQL, Supabase, AWS, Azure and Docker.",
+  },
+  {
+    id: "about",
+    source: "About",
+    href: "#top",
+    terms: ["about", "who", "summary", "introduce", "introduction", "overview", "profile", "background", "bio", "himself", "harshit", "chadha", "do"],
+    answer:
+      "Harshit is a full-stack and forward-deployed AI engineer — SDE III at GeekyAnts. He works directly with clients, turns the business problem into a system and ships it: RAG assistants, agent workflows, and the web and mobile apps around them.",
+  },
+  {
     id: "rag",
     source: "VendHub AI Support Assistant",
     href: "#work-vendhub-ai",
@@ -55,7 +79,7 @@ export const chunks: Chunk[] = [
     id: "mobile",
     source: "Hobbes Health · EFG",
     href: "#work-hobbes",
-    terms: ["mobile", "app", "apps", "ios", "android", "react", "native", "expo", "health", "healthcare", "kyc", "fintech", "firebase", "push", "notifications", "deep"],
+    terms: ["mobile", "app", "apps", "make", "ios", "android", "react", "native", "expo", "health", "healthcare", "kyc", "fintech", "firebase", "push", "notifications", "deep"],
     answer:
       "Yes — he ships React Native apps to iOS and Android: Hobbes Health (onboarding and health analytics) and EFG, a multi-level KYC flow running on iOS, Android and Web with Firebase notifications and deep linking.",
   },
@@ -130,7 +154,7 @@ const SYNONYMS: Record<string, string> = {
 };
 
 const STOP = new Set(
-  "a an the is are was were do does did can could has have he his him you your i me my to of in on for with and or what which who how about any some it this that be at by from".split(" "),
+  "a an the is are was were did does can could has have he his him you your i me my to of in on for with and or what which how any some it this that be at by from tell show give list please explain describe know would will us our we all she her they their there here more much many kind sort type".split(" "),
 );
 
 export function rewrite(q: string): string[] {
@@ -141,16 +165,30 @@ export function rewrite(q: string): string[] {
     .replace(/[^a-z0-9$\s]/g, " ")
     .split(/\s+/)
     .filter((t) => t && !STOP.has(t))
-    .map((t) => SYNONYMS[t] ?? t);
+    .map((t) => stem(SYNONYMS[t] ?? t));
 }
+
+// crude stemmer so "projects" matches "project", "apps" matches "app", etc.
+export function stem(t: string): string {
+  if (t.length > 4 && t.endsWith("ies")) return t.slice(0, -3) + "y";
+  if (t.length > 3 && t.endsWith("s") && !t.endsWith("ss")) return t.slice(0, -1);
+  return t;
+}
+
+const STEMMED = new Map<string, string[]>();
 
 export type Retrieved = { chunk: Chunk; score: number };
 
 export function retrieve(tokens: string[]): Retrieved[] {
   const scored = chunks.map((chunk) => {
+    let terms = STEMMED.get(chunk.id);
+    if (!terms) {
+      terms = [...new Set(chunk.terms.map(stem))];
+      STEMMED.set(chunk.id, terms);
+    }
     let score = 0;
-    for (const t of tokens) {
-      for (const term of chunk.terms) {
+    for (const t of new Set(tokens)) {
+      for (const term of terms) {
         if (term === t) score += 2;
         else if (t.length > 3 && (term.startsWith(t) || t.startsWith(term))) score += 1;
       }

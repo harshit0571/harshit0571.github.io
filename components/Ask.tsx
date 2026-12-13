@@ -6,6 +6,7 @@ import { BLOCKED, retrieve, rewrite, type Chunk } from "@/lib/kb";
 const NODES = ["guard", "rewrite", "route", "retrieve", "grade", "generate"] as const;
 
 const SUGGESTIONS = [
+  "What has he built?",
   "What AI has he shipped to production?",
   "Can he build our mobile app?",
   "Does he work with Python and FastAPI?",
@@ -33,7 +34,7 @@ function run(q: string): Result {
   const top = hits[0];
   if (!top || top.score < 2) {
     return {
-      text: "I don't have a confident answer for that in this portfolio. Rather than guess, I'll hand you to the human — email works best.",
+      text: "That's outside what this page covers, so rather than guess I'll hand you to Harshit — email works best. You can also ask about his projects, tech stack, AI work, mobile apps or experience.",
       sources: [],
       handoff: true,
       trace: [
