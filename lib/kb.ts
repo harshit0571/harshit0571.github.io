@@ -1,6 +1,6 @@
 // Tiny in-browser "RAG" over this portfolio: keyword + synonym scoring,
 // pick the best chunks, answer with citations, hand off when confidence is low.
-// It mirrors the shape of the real VendHub pipeline — without calling an LLM.
+// No LLM call — answers are written ahead of time and matched by keywords.
 
 export type Chunk = {
   id: string;
@@ -17,7 +17,7 @@ export const chunks: Chunk[] = [
     href: "#work",
     terms: ["project", "projects", "work", "portfolio", "built", "build", "made", "case", "studies", "example", "examples", "past", "previous", "done", "clients"],
     answer:
-      "15 projects in the Work section. Highlights: VendHub (the operating system for vending operators — $30K → $1M+ monthly GMV), the VendHub AI Assistant (production RAG + LangGraph agents), an agentic policy assistant over 10,000+ pages, Anumaan (his own exam-intelligence product with a Python + LLM pipeline), the Cygnus crypto-payments SDK, and React Native apps Hobbes Health and EFG.",
+      "14 projects in the Work section. Highlights: VendHub (the operating system for vending operators — $30K → $1M+ monthly GMV), the VendHub AI Assistant (production RAG + LangGraph agents), an agentic policy assistant over 10,000+ pages, the Cygnus crypto-payments SDK, and React Native apps Hobbes Health and EFG.",
   },
   {
     id: "skills",
@@ -122,14 +122,6 @@ export const chunks: Chunk[] = [
     terms: ["policy", "azure", "cognitive", "crawl", "crawler", "pages", "government", "document", "documents", "intelligence", "accuracy"],
     answer:
       "He built an agentic policy assistant that crawls and indexes 10,000+ web pages with Azure Cognitive Search and vector RAG — 90%+ answer accuracy, fallback to alternate record sets when confidence is low, and an admin portal that cut query resolution time by 25%.",
-  },
-  {
-    id: "anumaan",
-    source: "Anumaan",
-    href: "#work-anumaan",
-    terms: ["anumaan", "exam", "exams", "education", "edtech", "startup", "own", "founder", "pipeline", "python", "corpus", "ssc", "jee", "clat"],
-    answer:
-      "Anumaan is his own product: exam intelligence for SSC CGL, CHSL, JEE Main and CLAT. A Python pipeline ingests, extracts, tags and analyzes 62,000+ previous-year questions; the Next.js + Supabase site enforces paid access in SQL and takes payments via Razorpay.",
   },
   {
     id: "crypto",

@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { BLOCKED, retrieve, rewrite, type Chunk } from "@/lib/kb";
 
-const NODES = ["guard", "rewrite", "route", "retrieve", "grade", "generate"] as const;
-
 const SUGGESTIONS = [
   "What has he built?",
   "What AI has he shipped to production?",
@@ -13,38 +11,23 @@ const SUGGESTIONS = [
   "What's his biggest result?",
 ];
 
-type Result = {
-  text: string;
-  sources: Chunk[];
-  handoff: boolean;
-  trace: string[];
-};
+type Result = { text: string; sources: Chunk[]; handoff: boolean };
 
 function run(q: string): Result {
   if (BLOCKED.test(q)) {
     return {
-      text: "That's personal information, so the guard stops it here. Email him directly if you need it for a contract.",
+      text: "That's personal information, so I won't answer it here. Email Harshit directly if you need it for a contract.",
       sources: [],
       handoff: true,
-      trace: ["blocked", "—", "—", "—", "—", "handoff"],
     };
   }
-  const tokens = rewrite(q);
-  const hits = retrieve(tokens);
+  const hits = retrieve(rewrite(q));
   const top = hits[0];
   if (!top || top.score < 2) {
     return {
       text: "That's outside what this page covers, so rather than guess I'll hand you to Harshit — email works best. You can also ask about his projects, tech stack, AI work, mobile apps or experience.",
       sources: [],
       handoff: true,
-      trace: [
-        "ok",
-        tokens.slice(0, 4).join(" · ") || "—",
-        "portfolio",
-        `${hits.length} chunk${hits.length === 1 ? "" : "s"}`,
-        `low (${top?.score ?? 0}) → handoff`,
-        "handoff",
-      ],
     };
   }
   const picked = [top];
@@ -52,24 +35,12 @@ function run(q: string): Result {
   if (second && second.score >= Math.max(2, top.score * 0.6) && second.chunk.href !== top.chunk.href) {
     picked.push(second);
   }
-  return {
-    text: picked.map((p) => p.chunk.answer).join(" "),
-    sources: picked.map((p) => p.chunk),
-    handoff: false,
-    trace: [
-      "ok",
-      tokens.slice(0, 4).join(" · "),
-      "portfolio",
-      `${hits.length} chunk${hits.length === 1 ? "" : "s"}`,
-      `score ${top.score} ✓`,
-      `${picked.length} cited`,
-    ],
-  };
+  return { text: picked.map((p) => p.chunk.answer).join(" "), sources: picked.map((p) => p.chunk), handoff: false };
 }
 
 export default function Ask() {
   const [q, setQ] = useState("");
-  const [step, setStep] = useState(-1); // index of the node currently lit
+  const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [typed, setTyped] = useState("");
   const timers = useRef<number[]>([]);
@@ -92,35 +63,27 @@ export default function Ask() {
     const r = run(query);
     setResult(r);
     setTyped("");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setStep(NODES.length);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setLoading(false);
       setTyped(r.text);
       return;
     }
-    const STEP_MS = 260;
-    NODES.forEach((_, i) => {
-      timers.current.push(window.setTimeout(() => setStep(i), i * STEP_MS));
-    });
-    const start = NODES.length * STEP_MS;
-    timers.current.push(window.setTimeout(() => setStep(NODES.length), start));
+    setLoading(true);
+    const THINK_MS = 900;
+    timers.current.push(window.setTimeout(() => setLoading(false), THINK_MS));
     const words = r.text.split(" ");
     words.forEach((_, i) => {
-      timers.current.push(
-        window.setTimeout(() => setTyped(words.slice(0, i + 1).join(" ")), start + i * 28),
-      );
+      timers.current.push(window.setTimeout(() => setTyped(words.slice(0, i + 1).join(" ")), THINK_MS + i * 28));
     });
   };
 
-  const done = step >= NODES.length;
-  const running = step >= 0 && !done;
+  const finished = !!result && !loading && typed.length >= result.text.length;
 
   return (
     <div className="ask" aria-label="Ask about Harshit's work">
       <div className="ask-head">
         <span className="ask-dot" aria-hidden />
         <span>Ask about my work</span>
-        <span className="ask-meta">retrieval over this page · runs in your browser</span>
       </div>
 
       <form
@@ -142,50 +105,40 @@ export default function Ask() {
           autoComplete="off"
           maxLength={160}
         />
-        <button type="submit" disabled={running}>
+        <button type="submit" disabled={loading}>
           Ask
         </button>
       </form>
 
       <div className="ask-chips">
         {SUGGESTIONS.map((s) => (
-          <button key={s} type="button" onClick={() => ask(s)} disabled={running}>
+          <button key={s} type="button" onClick={() => ask(s)} disabled={loading}>
             {s}
           </button>
         ))}
       </div>
 
-      <ol className="graph" aria-label="Pipeline steps">
-        {NODES.map((n, i) => {
-          const state = step < 0 ? "idle" : i < step || done ? "past" : i === step ? "live" : "idle";
-          const halted = result?.handoff && done && i >= (result.trace[0] === "blocked" ? 1 : 5);
-          return (
-            <li key={n} className={`node ${state}${halted ? " halted" : ""}`}>
-              <span className="node-name">{n}</span>
-              <span className="node-trace">{result && (i < step || done) ? result.trace[i] : " "}</span>
-            </li>
-          );
-        })}
-      </ol>
-
-      <div className="ask-out" aria-live="polite">
-        {!result && (
-          <p className="ask-empty">
-            Pick a question or type your own. Each one runs through the same six steps as the
-            production assistant I built for VendHub.
-          </p>
+      <div className="ask-out" aria-live="polite" aria-busy={loading}>
+        {!result && <p className="ask-empty">Pick a question above or type your own.</p>}
+        {loading && (
+          <div className="loader" role="status">
+            <span />
+            <span />
+            <span />
+            <span className="sr-only">Thinking…</span>
+          </div>
         )}
-        {result && (
+        {result && !loading && (
           <>
             <p className={`ask-answer${result.handoff ? " is-handoff" : ""}`}>
               {typed}
-              {!done || typed.length < result.text.length ? <span className="caret" aria-hidden /> : null}
+              {!finished && <span className="caret" aria-hidden />}
             </p>
-            {done && typed.length >= result.text.length && (
+            {finished && (
               <div className="ask-cites">
-                {result.sources.map((s, i) => (
+                {result.sources.map((s) => (
                   <a key={s.id} href={s.href}>
-                    [{i + 1}] {s.source}
+                    {s.source} →
                   </a>
                 ))}
                 {result.handoff && <a href="#contact">Email Harshit →</a>}

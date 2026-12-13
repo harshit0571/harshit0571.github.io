@@ -17,7 +17,7 @@ export const profile = {
 export const receipts = [
   { value: "$30K → $1M+", label: "monthly GMV on a platform I architected, in one year" },
   { value: "10,000+", label: "web pages indexed into a production agentic RAG bot" },
-  { value: "62,000+", label: "exam questions processed by my Python + LLM pipeline" },
+  { value: "Top 1%", label: "at Flipkart Grid 5.0, out of 10,000+ participants" },
   { value: "SDE I → III", label: "double promotion inside 12 months" },
 ];
 
@@ -162,26 +162,6 @@ export const projects: Project[] = [
     ],
     metric: { v: "90%+", l: "answer accuracy" },
     stack: ["Azure Cognitive Search", "Vector search", "RAG", "LLM agents"],
-  },
-  {
-    id: "anumaan",
-    name: "Anumaan",
-    tagline: "Exam intelligence platform",
-    context: "Own product",
-    year: "2026",
-    cats: ["ai", "fullstack"],
-    cover: "corpus",
-    bg: "sun",
-    blurb:
-      "Data-driven analysis of Indian competitive exams — SSC CGL, SSC CHSL, JEE Main and CLAT — built on a corpus of authentic previous-year papers.",
-    highlights: [
-      "Python pipeline: ingest → extract → tag → analyze, with per-question confidence scores and quality gates",
-      "Statistics computed once in SQL per exam; every paid function checks access in the database itself",
-      "Razorpay checkout with idempotent webhooks; Supabase Auth; Playwright + axe accessibility tests",
-      "Built with a cost-routed multi-agent dev workflow — cheap models for volume, strong models for risky changes",
-    ],
-    metric: { v: "62,000+", l: "questions processed" },
-    stack: ["Python", "Next.js", "Supabase", "PostgreSQL", "LLMs", "Razorpay"],
   },
   {
     id: "estimator",
