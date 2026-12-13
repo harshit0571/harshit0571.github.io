@@ -6,9 +6,7 @@ import { BLOCKED, retrieve, rewrite, type Chunk } from "@/lib/kb";
 const SUGGESTIONS = [
   "What has he built?",
   "What AI has he shipped to production?",
-  "Can he build our mobile app?",
   "Does he work with Python and FastAPI?",
-  "What's his biggest result?",
 ];
 
 type Result = { text: string; sources: Chunk[]; handoff: boolean };
@@ -137,7 +135,14 @@ export default function Ask() {
             {finished && (
               <div className="ask-cites">
                 {result.sources.map((s) => (
-                  <a key={s.id} href={s.href}>
+                  <a
+                    key={s.id}
+                    href={s.href}
+                    onClick={() => {
+                      // re-open the same project if its link is clicked twice
+                      if (window.location.hash === s.href) window.dispatchEvent(new HashChangeEvent("hashchange"));
+                    }}
+                  >
                     {s.source} →
                   </a>
                 ))}

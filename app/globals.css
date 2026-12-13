@@ -16,7 +16,6 @@
   --font-display: "Anton", Impact, sans-serif;
   --font-script: "Caveat Brush", cursive;
   --font-body: "DM Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --line: 2.5px solid var(--ink);
   --shadow: 5px 5px 0 var(--ink);
@@ -250,6 +249,28 @@ button {
 .top nav a:hover {
   border-color: var(--ink);
   background: var(--white);
+}
+
+/* ================= Load-in ================= */
+.hello,
+.name,
+.marker,
+.lede,
+.hero-meta,
+.cta-row,
+.hero-art {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.name { animation-delay: 0.06s; }
+.marker { animation-delay: 0.14s; }
+.lede, .hero-meta { animation-delay: 0.2s; }
+.cta-row { animation-delay: 0.26s; }
+.hero-art { animation-delay: 0.12s; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 /* ================= Hero ================= */
@@ -1363,6 +1384,15 @@ button {
 .contact-list a:hover {
   border-color: var(--white);
 }
+.contact-list a.wa {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--white);
+  background: var(--white);
+  color: var(--tomato);
+}
 .thanks {
   position: absolute;
   right: 24px;
@@ -1407,12 +1437,6 @@ button {
 .foot-star {
   width: 18px;
   height: 18px;
-}
-.pill-light {
-  color: var(--ink);
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.06em;
 }
 
 /* ================= Responsive ================= */
@@ -1461,8 +1485,38 @@ button {
   body {
     font-size: 16px;
   }
+  html {
+    scroll-padding-top: 118px;
+  }
+  .top-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    row-gap: 10px;
+  }
   .top nav {
+    order: 3;
+    width: calc(100% + 2 * var(--gutter));
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 2px;
+    overflow-x: auto;
+    gap: 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .top nav::-webkit-scrollbar {
     display: none;
+  }
+  .top nav a {
+    flex: none;
+    font-size: 13.5px;
+    padding: 6px 14px;
+    border: 2px solid var(--ink);
+    background: var(--white);
+  }
+  .top nav a:active {
+    background: var(--sun);
   }
   .grid,
   .stack-grid,

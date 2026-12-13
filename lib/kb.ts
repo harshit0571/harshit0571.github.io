@@ -30,7 +30,7 @@ export const chunks: Chunk[] = [
   {
     id: "about",
     source: "About",
-    href: "#top",
+    href: "#hero",
     terms: ["about", "who", "summary", "introduce", "introduction", "overview", "profile", "background", "bio", "himself", "harshit", "chadha", "do"],
     answer:
       "Harshit is a full-stack and forward-deployed AI engineer — SDE III at GeekyAnts. He works directly with clients, turns the business problem into a system and ships it: RAG assistants, agent workflows, and the web and mobile apps around them.",
@@ -145,22 +145,22 @@ export const chunks: Chunk[] = [
     href: "#education",
     terms: ["award", "awards", "achievement", "achievements", "hackathon", "flipkart", "grid", "gdsc", "google", "hacktoberfest", "community", "open", "source", "competition"],
     answer:
-      "Top 1% at Flipkart Grid 5.0 (10,000+ participants), GDSC Cloud Team Lead who organized the Octahacks hackathon (2,500+ registrations), Hacktoberfest 2022 maintainer, and Google Cloud Facilitator in 2023.",
+      "Top 1% at Flipkart Grid 5.0 (10,000+ participants), Cloud Team Lead at Google Developer Student Clubs (GDSC), where he organized the Octahacks hackathon (2,500+ registrations), Hacktoberfest 2022 maintainer, and Google Cloud Facilitator in 2023.",
   },
   {
     id: "edu",
     source: "Education",
     href: "#education",
-    terms: ["education", "degree", "college", "university", "chitkara", "cgpa", "gpa", "study", "studied", "btech", "graduate"],
-    answer: "B.Tech in Computer Science from Chitkara University (2021–2025) with a 9.62/10 CGPA.",
+    terms: ["education", "degree", "college", "university", "chitkara", "school", "schooling", "schools", "mind", "tree", "dav", "cgpa", "gpa", "study", "studied", "btech", "graduate"],
+    answer: "B.Tech in Computer Science from Chitkara University (2021–2025) with a 9.62/10 CGPA; Class 12 at DAV Public School (89%, 2021) and Class 10 at Mind Tree School (86.2%, 2019), both in Ambala.",
   },
   {
     id: "contact",
     source: "Contact",
     href: "#contact",
-    terms: ["contact", "email", "reach", "available", "availability", "remote", "hire", "rate", "price", "pricing", "cost", "start", "timezone", "call", "meet"],
+    terms: ["contact", "email", "reach", "available", "availability", "remote", "hire", "rate", "price", "pricing", "cost", "start", "timezone", "call", "meet", "phone", "number", "whatsapp"],
     answer:
-      "He's open to remote work worldwide. The fastest way to start is an email — harshitchadha65@gmail.com — with a line about what you want to build.",
+      "He's open to remote work worldwide. Reach him by email at harshitchadha65@gmail.com or by phone/WhatsApp on +91 94661 76588 — a line about what you want to build is the best start.",
   },
 ];
 
@@ -171,7 +171,6 @@ const SYNONYMS: Record<string, string> = {
   chat: "chatbot",
   chatgpt: "gpt",
   rn: "native",
-  phone: "mobile",
   scale: "scaled",
   money: "gmv",
   sales: "gmv",

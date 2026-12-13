@@ -54,6 +54,7 @@ export default function Page() {
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="#stack">Stack</a>
+            <a href="#education">Education</a>
             <a href="#contact">Contact</a>
           </nav>
           <a className="pill" href={`mailto:${profile.email}`}>
@@ -90,11 +91,8 @@ export default function Page() {
                 <a className="btn btn-ink" href={`mailto:${profile.email}`}>
                   Start a project →
                 </a>
-                <a className="btn btn-line" href={profile.linkedin} target="_blank" rel="noreferrer">
-                  LinkedIn
-                </a>
-                <a className="btn btn-line" href={profile.github} target="_blank" rel="noreferrer">
-                  GitHub
+                <a className="btn btn-line" href="#work">
+                  See my work
                 </a>
               </div>
             </div>
@@ -322,6 +320,13 @@ export default function Page() {
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
               </li>
               <li>
+                <span aria-hidden>☎</span>
+                <a href={profile.phoneHref}>{profile.phone}</a>
+                <a className="wa" href={profile.whatsapp} target="_blank" rel="noreferrer">
+                  WhatsApp
+                </a>
+              </li>
+              <li>
                 <span aria-hidden>in</span>
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
                   linkedin.com/in/harshit-chadha
@@ -357,9 +362,6 @@ export default function Page() {
           <span className="foot-mid">
             <Asterisk className="foot-star" color="#fff" /> Available for freelance &amp; remote projects
           </span>
-          <a className="pill pill-light" href={`mailto:${profile.email}`}>
-            ★ Let&apos;s work together
-          </a>
         </div>
       </footer>
     </>

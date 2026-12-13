@@ -18,14 +18,14 @@ function Media({ p }: { p: Project }) {
     <div className="media">
       {p.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.image} alt={`${p.name} product screenshot`} loading="lazy" />
+        <img src={p.image} alt={`${p.name} product screenshot`} width={760} height={727} loading="lazy" decoding="async" />
       ) : (
         <Cover kind={p.cover} bg={p.bg} />
       )}
       {p.logo && (
         <span className="media-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.logo} alt="" />
+          <img src={p.logo} alt="" width={28} height={28} decoding="async" />
         </span>
       )}
       {p.metric && (

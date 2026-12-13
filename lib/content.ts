@@ -7,6 +7,9 @@ export const profile = {
   title: "SDE III at GeekyAnts",
   location: "India · remote, worldwide",
   email: "harshitchadha65@gmail.com",
+  phone: "+91 94661 76588",
+  phoneHref: "tel:+919466176588",
+  whatsapp: "https://wa.me/919466176588",
   linkedin: "https://www.linkedin.com/in/harshit-chadha-682794214",
   github: "https://github.com/harshit0571",
   summary:
@@ -406,7 +409,7 @@ export const services = [
 
 export const achievements = [
   { v: "Top 1%", l: "Flipkart Grid 5.0, out of 10,000+ participants" },
-  { v: "2,500+", l: "registrations for Octahacks, the hackathon I organized as GDSC Cloud Team Lead" },
+  { v: "GDSC Cloud Lead", l: "Google Developer Student Clubs, Cloud Team Lead — organized the Octahacks hackathon (2,500+ registrations)" },
   { v: "Maintainer", l: "Hacktoberfest 2022, maintainer and contributor" },
   { v: "Facilitator", l: "Google Cloud Facilitator Program, 2023" },
 ];
@@ -414,4 +417,5 @@ export const achievements = [
 export const education = [
   { school: "Chitkara University", detail: "B.Tech, Computer Science · Rajpura, Punjab", period: "2021 – 2025", score: "CGPA 9.62 / 10" },
   { school: "DAV Public School", detail: "Class 12 (CBSE) · Ambala, Haryana", period: "2021", score: "89%" },
+  { school: "Mind Tree School", detail: "Class 10 (CBSE) · Ambala, Haryana", period: "2019", score: "86.2%" },
 ];
