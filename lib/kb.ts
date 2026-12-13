@@ -1,0 +1,163 @@
+// Tiny in-browser "RAG" over this portfolio: keyword + synonym scoring,
+// pick the best chunks, answer with citations, hand off when confidence is low.
+// It mirrors the shape of the real VendHub pipeline — without calling an LLM.
+
+export type Chunk = {
+  id: string;
+  source: string; // label shown as citation
+  href: string; // anchor on the page
+  terms: string[];
+  answer: string;
+};
+
+export const chunks: Chunk[] = [
+  {
+    id: "rag",
+    source: "VendHub AI Support Assistant",
+    href: "#work-vendhub-ai",
+    terms: ["rag", "retrieval", "assistant", "chatbot", "bot", "support", "langgraph", "langchain", "vector", "pgvector", "embedding", "search", "citation", "llm", "gpt", "openai", "knowledge", "docs", "hallucination", "grounded"],
+    answer:
+      "He built and runs a production RAG support assistant for VendHub: hybrid pgvector + full-text retrieval merged with Reciprocal Rank Fusion, LLM reranking, and a LangGraph graph that cites sources and hands off to a human when confidence is low.",
+  },
+  {
+    id: "agents",
+    source: "VendHub AI · safe actions",
+    href: "#work-vendhub-ai",
+    terms: ["agent", "agents", "agentic", "tool", "tools", "automation", "automate", "workflow", "n8n", "action", "actions", "human", "approval", "loop"],
+    answer:
+      "His agents take real actions — order status, credits, add to cart, reorder — but every data-changing step pauses for human confirmation, and queries stay org-scoped behind row-level security. He also ships GPT-4 + n8n workflows that automate business processes.",
+  },
+  {
+    id: "evals",
+    source: "VendHub AI · evaluation",
+    href: "#work-vendhub-ai",
+    terms: ["eval", "evals", "evaluation", "test", "testing", "quality", "accuracy", "faithfulness", "monitor", "monitoring", "latency", "cost", "cheap", "reliable"],
+    answer:
+      "Quality is measured, not assumed: CI-gated evals (hit@5, faithfulness, handoff accuracy), per-turn latency logging, and incremental indexing that keeps a full re-index under $0.01.",
+  },
+  {
+    id: "gmv",
+    source: "Vendhub & VendInsights",
+    href: "#work-vendhub",
+    terms: ["gmv", "growth", "scale", "scaled", "revenue", "ecommerce", "commerce", "marketplace", "vendor", "supplier", "platform", "payments", "orders", "result", "results", "impact", "biggest", "achievement"],
+    answer:
+      "As sole architect and lead engineer he took the Vendhub multi-supplier platform from zero to production and from $30K to over $1M in monthly GMV within a year — onboarding, orders, payments, refunds and the data layer underneath.",
+  },
+  {
+    id: "data",
+    source: "Vendhub · data layer",
+    href: "#work-vendhub",
+    terms: ["data", "database", "postgres", "postgresql", "supabase", "schema", "queue", "queues", "qstash", "analytics", "dashboard", "dashboards", "charts", "realtime", "sync", "mongodb"],
+    answer:
+      "He designs the data layer himself: normalized, deduplicated schemas in PostgreSQL/Supabase, QStash batching and retry queues for supplier imports, GPT-4 auto-categorization, and real-time analytics dashboards.",
+  },
+  {
+    id: "mobile",
+    source: "Hobbes Health · EFG",
+    href: "#work-hobbes",
+    terms: ["mobile", "app", "apps", "ios", "android", "react", "native", "expo", "health", "healthcare", "kyc", "fintech", "firebase", "push", "notifications", "deep"],
+    answer:
+      "Yes — he ships React Native apps to iOS and Android: Hobbes Health (onboarding and health analytics) and EFG, a multi-level KYC flow running on iOS, Android and Web with Firebase notifications and deep linking.",
+  },
+  {
+    id: "python",
+    source: "Tech stack · backend",
+    href: "#stack",
+    terms: ["python", "fastapi", "flask", "backend", "api", "apis", "server", "rest", "graphql", "node", "express", "microservice", "services"],
+    answer:
+      "On the backend he works in Python (FastAPI, Flask) and Node.js (Express), building REST and GraphQL APIs, Postgres RPC functions and async queue workers.",
+  },
+  {
+    id: "frontend",
+    source: "Tech stack · frontend",
+    href: "#stack",
+    terms: ["frontend", "front", "web", "website", "nextjs", "next", "ui", "ux", "tailwind", "typescript", "javascript", "sdk", "npm"],
+    answer:
+      "On the web he builds with Next.js, React and TypeScript, styled with Tailwind — and has published a TypeScript payments SDK to npm and a CDN.",
+  },
+  {
+    id: "cloud",
+    source: "Tech stack · cloud",
+    href: "#stack",
+    terms: ["cloud", "aws", "azure", "docker", "deploy", "deployment", "devops", "ci", "cd", "pipeline", "github", "actions", "infra", "infrastructure", "hosting"],
+    answer:
+      "He handles deployment too: AWS, Azure, Docker, Supabase and Firebase, with CI/CD in GitHub Actions — including CI jobs that re-embed only changed documents.",
+  },
+  {
+    id: "client",
+    source: "Experience · GeekyAnts",
+    href: "#experience",
+    terms: ["client", "clients", "communication", "lead", "leadership", "experience", "years", "senior", "work", "hire", "why", "role", "geekyants", "promotion", "promoted", "forward", "deployed", "team", "who"],
+    answer:
+      "He's an SDE III at GeekyAnts (since May 2024), double-promoted from SDE I in 12 months. He's the primary technical voice in client planning meetings and turns requirements straight into architecture and sprint plans.",
+  },
+  {
+    id: "edu",
+    source: "Education",
+    href: "#education",
+    terms: ["education", "degree", "college", "university", "chitkara", "cgpa", "gpa", "study", "studied", "btech", "graduate"],
+    answer: "B.Tech in Computer Science from Chitkara University (2021–2025) with a 9.62/10 CGPA.",
+  },
+  {
+    id: "contact",
+    source: "Contact",
+    href: "#contact",
+    terms: ["contact", "email", "reach", "available", "availability", "remote", "hire", "rate", "price", "pricing", "cost", "start", "timezone", "call", "meet"],
+    answer:
+      "He's open to remote work worldwide. The fastest way to start is an email — harshitchadha65@gmail.com — with a line about what you want to build.",
+  },
+];
+
+const SYNONYMS: Record<string, string> = {
+  ai: "llm",
+  ml: "llm",
+  genai: "llm",
+  chat: "chatbot",
+  chatgpt: "gpt",
+  rn: "native",
+  phone: "mobile",
+  scale: "scaled",
+  money: "gmv",
+  sales: "gmv",
+  pg: "postgres",
+  sql: "postgres",
+  fast: "fastapi",
+  py: "python",
+  django: "python",
+  vercel: "deploy",
+  k8s: "infra",
+  kubernetes: "infra",
+};
+
+const STOP = new Set(
+  "a an the is are was were do does did can could has have he his him you your i me my to of in on for with and or what which who how about any some it this that be at by from".split(" "),
+);
+
+export function rewrite(q: string): string[] {
+  return q
+    .toLowerCase()
+    .replace(/next\.?js/g, "nextjs")
+    .replace(/react[\s-]?native/g, "react native")
+    .replace(/[^a-z0-9$\s]/g, " ")
+    .split(/\s+/)
+    .filter((t) => t && !STOP.has(t))
+    .map((t) => SYNONYMS[t] ?? t);
+}
+
+export type Retrieved = { chunk: Chunk; score: number };
+
+export function retrieve(tokens: string[]): Retrieved[] {
+  const scored = chunks.map((chunk) => {
+    let score = 0;
+    for (const t of tokens) {
+      for (const term of chunk.terms) {
+        if (term === t) score += 2;
+        else if (t.length > 3 && (term.startsWith(t) || t.startsWith(term))) score += 1;
+      }
+    }
+    return { chunk, score };
+  });
+  return scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score);
+}
+
+export const BLOCKED = /\b(password|address|salary|aadhaar|ssn|bank)\b/i;
